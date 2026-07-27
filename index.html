@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amanda Pousette / Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0a;
+    --panel-bg:#0d0d0d;
+    --fg:#ffffff;
+    --muted:#ffffff;
+    --accent:#ff3b30;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html,body{background:var(--bg);color:var(--fg);}
+  body{
+    font-family:'Bricolage Grotesque', -apple-system, 'Helvetica Neue', Arial, sans-serif;
+    font-weight:400;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- LAYOUT ---------- */
+  .site{
+    display:flex;
+    min-height:100vh;
+    width:100%;
+  }
+
+  /* Fixed / sticky left column, showreel only */
+  .fixed-col{
+    position:sticky;
+    top:0;
+    align-self:flex-start;
+    height:100vh;
+    width:46%;
+    overflow:hidden;
+    background:#141414;
+    flex-shrink:0;
+  }
+  .hero-media{
+    position:relative;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#141414;
+  }
+  #reelPlayer{
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    pointer-events:none;
+  }
+  .sound-toggle{
+    position:absolute;
+    top:32px; right:40px;
+    z-index:3;
+    background:none;
+    border:none;
+    border-bottom:1px solid rgba(255,255,255,.5);
+    color:var(--fg);
+    font-family:inherit;
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    padding:0 0 3px;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    transition:border-color 200ms ease, color 200ms ease;
+  }
+  .sound-toggle:hover{ border-color:var(--accent); color:var(--accent); }
+  .sound-toggle .dot{
+    width:5px; height:5px;
+    border-radius:50%;
+    background:currentColor;
+  }
+  .hero-caption{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    z-index:2;
+    padding:32px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    font-size:13px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+  }
+
+  /* Scrolling right column */
+  .scroll-col{
+    width:54%;
+    background:var(--panel-bg);
+    padding:160px 96px 170px;
+  }
+
+  .title-heading{
+    font-size:46px;
+    line-height:1.15;
+    letter-spacing:-.01em;
+    font-weight:600;
+    margin-bottom:28px;
+  }
+  .title-name{
+    font-size:12px;
+    letter-spacing:.16em;
+    font-weight:600;
+    text-transform:uppercase;
+    color:var(--fg);
+    margin-bottom:12px;
+  }
+  .role-tags{
+    font-size:11.5px;
+    font-weight:400;
+    letter-spacing:.03em;
+    text-transform:none;
+    color:var(--fg);
+    margin-bottom:64px;
+  }
+
+  p.body-text{
+    font-size:15px;
+    line-height:1.8;
+    color:var(--fg);
+    max-width:54ch;
+    text-align:left;
+    margin-bottom:28px;
+  }
+
+  .stats-row{
+    display:flex;
+    gap:56px;
+    max-width:54ch;
+    margin:60px 0 64px;
+  }
+  .stats-row h4{
+    font-size:10px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--fg);
+    font-weight:500;
+    margin-bottom:10px;
+  }
+  .stats-row p{ font-size:15px; font-weight:500; }
+
+  .services-label{
+    font-size:11px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    color:var(--fg);
+    font-weight:600;
+    margin-top:8px;
+    margin-bottom:22px;
+  }
+  .services-list{
+    list-style:none;
+    margin-bottom:60px;
+  }
+  .services-list li{
+    font-size:15px;
+    font-weight:400;
+    line-height:2.1;
+  }
+
+  .contact-block{
+    margin-top:80px;
+  }
+  .contact-row{
+    display:flex;
+    gap:18px;
+    font-size:14px;
+    margin-bottom:14px;
+  }
+  .contact-row .label{
+    width:20px;
+    font-weight:600;
+    letter-spacing:.05em;
+    color:var(--fg);
+  }
+  .contact-row a{
+    color:var(--fg);
+    text-decoration:underline;
+    text-underline-offset:3px;
+  }
+
+  /* Global footer overlay */
+  .global-footer{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    height:52px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 40px;
+    font-size:11px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--fg);
+    background:rgba(0,0,0,.55);
+    backdrop-filter:blur(6px);
+    z-index:10;
+  }
+  .global-footer .socials{ display:flex; gap:28px; }
+  .global-footer a{ color:var(--fg); text-decoration:none; }
+  .global-footer a:hover{ color:var(--accent); }
+
+  @media (max-width:900px){
+    .site{ flex-direction:column; }
+    .fixed-col{ position:sticky; top:0; width:100%; height:52vh; }
+    .scroll-col{ width:100%; padding:72px 24px 120px; }
+    .title-heading{ font-size:32px; }
+    .role-tags{ margin-bottom:48px; }
+    .stats-row{ flex-wrap:wrap; gap:28px; margin:44px 0 48px; }
+    .services-list{ margin-bottom:44px; }
+    .contact-block{ margin-top:56px; }
+    .global-footer{ padding:0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="site">
+
+  <!-- ============ FIXED / STICKY LEFT COLUMN ============ -->
+  <aside class="fixed-col">
+    <div class="hero-media">
+      <!-- Showreel, YouTube video id: u6NDObGIAzY -->
+      <div id="reelPlayer" data-video-id="u6NDObGIAzY"></div>
+      <button class="sound-toggle" id="soundToggle" type="button">
+        <span class="dot"></span>
+        <span id="soundToggleLabel">Sound off</span>
+      </button>
+      <div class="hero-caption">
+        <span>Amanda Pousette</span>
+        <span>Senior Creative Lead · AI Creative</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ============ SCROLLING RIGHT COLUMN ============ -->
+  <main class="scroll-col">
+
+    <h1 class="title-heading">Senior Creative Lead<br>AI Creative</h1>
+    <p class="title-name">Amanda Pousette</p>
+    <p class="role-tags">Graphic Designer → Art Director → Director → Creative Director → AI Creative</p>
+
+    <p class="body-text">
+      I build brands through image, emotion and motion. 11+ years across fashion, FMCG, music
+      and design, for clients including IKEA, Adidas, Volvo, Marshall and Uniqlo. I lead teams,
+      direct productions, and build brand worlds from scratch, merging traditional craft with
+      generative AI.
+    </p>
+
+    <div class="stats-row">
+      <div>
+        <h4>Based</h4>
+        <p>Lisbon, PT / Remote</p>
+      </div>
+      <div>
+        <h4>Experience</h4>
+        <p>11+ Years</p>
+      </div>
+      <div>
+        <h4>Largest Team Led</h4>
+        <p>150 People</p>
+      </div>
+    </div>
+
+    <p class="services-label">Services</p>
+    <ul class="services-list">
+      <li>Creative Direction</li>
+      <li>Direction &amp; Film</li>
+      <li>Editing &amp; Motion Graphics</li>
+      <li>Illustration &amp; Animation</li>
+      <li>Generative AI</li>
+      <li>Brand Strategy &amp; Identity</li>
+    </ul>
+
+    <p class="services-label">Approach</p>
+    <p class="body-text">
+      AI is my creative partner, craft still leads. When I'm creating something new, I start in
+      Runway, Midjourney, Gemini or Nano Banana, my current favorite, then bring it into node
+      based workflows in Figma Weave, ComfyUI and Blendworks for compositing, relighting and
+      model chaining. When I'm building on existing material, I go straight into the node based
+      pipeline. It's craft infrastructure that makes the work faster and sharper.
+    </p>
+    <p class="body-text">
+      Day to day: Figma, the full Adobe Creative Suite and DaVinci Resolve for photo and film
+      editing and design, and Claude Code, Codex and Visual Studio for building websites.
+    </p>
+
+    <p class="body-text">
+      Get in touch, I'm looking forward to hearing what you're building next.
+    </p>
+
+    <div class="contact-block">
+      <div class="contact-row">
+        <span class="label">M</span>
+        <a href="mailto:amanda.pousette.w@gmail.com">amanda.pousette.w@gmail.com</a>
+      </div>
+      <div class="contact-row">
+        <span class="label">P</span>
+        <span>+46 73 880 00 99</span>
+      </div>
+      <div class="contact-row">
+        <span class="label">L</span>
+        <span>Lisbon, PT (remote and on-site)</span>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<footer class="global-footer">
+  <span>Amanda Pousette</span>
+  <span class="socials">
+    <a href="https://www.linkedin.com/in/amanda-pousette-w/" target="_blank" rel="noopener">LinkedIn</a>
+  </span>
+</footer>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+  const soundBtn = document.getElementById('soundToggle');
+  const soundLabel = document.getElementById('soundToggleLabel');
+  const playerEl = document.getElementById('reelPlayer');
+  const videoId = playerEl.dataset.videoId;
+  let player;
+
+  function fitReelCover(){
+    const wrap = document.querySelector('.hero-media');
+    if (!wrap || !player || !player.getIframe) return;
+    const cw = wrap.clientWidth, ch = wrap.clientHeight;
+    const videoAspect = 9 / 16; /* showreel is vertical 9:16, update if yours differs */
+    let w, h;
+    if (cw / ch > videoAspect){ w = cw; h = cw / videoAspect; }
+    else { h = ch; w = ch * videoAspect; }
+    player.setSize(Math.ceil(w), Math.ceil(h));
+  }
+
+  function onYouTubeIframeAPIReady(){
+    player = new YT.Player('reelPlayer', {
+      videoId: videoId,
+      playerVars: {
+        autoplay: 1,
+        mute: 1,
+        loop: 1,
+        playlist: videoId,
+        controls: 0,
+        showinfo: 0,
+        rel: 0,
+        modestbranding: 1,
+        iv_load_policy: 3,
+        disablekb: 1,
+        fs: 0,
+        playsinline: 1
+      },
+      events: {
+        onReady: (e) => {
+          e.target.mute();
+          e.target.playVideo();
+          fitReelCover();
+        }
+      }
+    });
+  }
+
+  window.addEventListener('resize', fitReelCover);
+
+  soundBtn.addEventListener('click', () => {
+    if (!player || !player.isMuted) return;
+    if (player.isMuted()){
+      player.unMute();
+      player.setVolume(100);
+      soundLabel.textContent = 'Sound on';
+    } else {
+      player.mute();
+      soundLabel.textContent = 'Sound off';
+    }
+  });
+</script>
+
+</body>
+</html>
