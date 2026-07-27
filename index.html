@@ -92,6 +92,7 @@
     letter-spacing:.06em;
     text-transform:uppercase;
   }
+  .video-toggle{ display:none; }
 
   /* Scrolling right column */
   .scroll-col{
@@ -212,8 +213,26 @@
 
   @media (max-width:900px){
     .site{ flex-direction:column; }
-    .fixed-col{ position:sticky; top:0; width:100%; height:52vh; }
+    .fixed-col{ position:sticky; top:0; width:100%; height:52vh; transition:height 320ms ease; }
+    .fixed-col.collapsed{ height:48px; }
     .hero-caption{ display:none; }
+    .video-toggle{
+      display:flex;
+      position:absolute;
+      left:50%; bottom:10px;
+      transform:translateX(-50%);
+      z-index:4;
+      width:36px; height:36px;
+      align-items:center;
+      justify-content:center;
+      background:rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.5);
+      border-radius:50%;
+      color:var(--fg);
+      font-size:13px;
+      line-height:1;
+      cursor:pointer;
+    }
     .scroll-col{ width:100%; padding:72px 24px 120px; }
     .title-heading{ font-size:32px; }
     .role-tags{ margin-bottom:48px; }
@@ -241,6 +260,7 @@
         <span>Amanda Pousette</span>
         <span>Senior Creative Lead · AI Creative</span>
       </div>
+      <button class="video-toggle" id="videoToggle" type="button" aria-label="Hide video">&#9650;</button>
     </div>
   </aside>
 
@@ -372,6 +392,16 @@
   }
 
   window.addEventListener('resize', fitReelCover);
+
+  const videoToggle = document.getElementById('videoToggle');
+  const fixedCol = document.querySelector('.fixed-col');
+  if (videoToggle && fixedCol){
+    videoToggle.addEventListener('click', () => {
+      const collapsed = fixedCol.classList.toggle('collapsed');
+      videoToggle.innerHTML = collapsed ? '&#9660;' : '&#9650;';
+      videoToggle.setAttribute('aria-label', collapsed ? 'Show video' : 'Hide video');
+    });
+  }
 
   soundBtn.addEventListener('click', () => {
     if (!player || !player.isMuted) return;
