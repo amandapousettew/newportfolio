@@ -161,6 +161,12 @@
     margin-top:8px;
     margin-bottom:22px;
   }
+  .services-cols{
+    display:grid;
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
+    gap:24px;
+    max-width:54ch;
+  }
   .services-list{
     list-style:none;
     margin-bottom:60px;
@@ -312,29 +318,37 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}a:focus-visible,button:focus
       </div>
     </div>
 
-    <p class="services-label">Services</p>
-    <ul class="services-list">
-      <li>Creative Direction</li>
-      <li>Direction &amp; Film</li>
-      <li>Editing &amp; Motion Graphics</li>
-      <li>Illustration &amp; Animation</li>
-      <li>Generative AI</li>
-      <li>Brand Strategy &amp; Identity</li>
-    </ul>
+    <div class="services-cols">
+      <div>
+        <p class="services-label">Services</p>
+        <ul class="services-list">
+          <li>Creative Direction</li>
+          <li>Direction &amp; Film</li>
+          <li>Editing &amp; Motion Graphics</li>
+          <li>Illustration &amp; Animation</li>
+          <li>Generative AI</li>
+          <li>Brand Strategy &amp; Identity</li>
+        </ul>
+      </div>
+      <div>
+        <p class="services-label">Tools</p>
+        <ul class="services-list">
+          <li>ComfyUI, Figma Weave &amp; Magnific</li>
+          <li>Midjourney &amp; Nano Banana</li>
+          <li>Blender</li>
+          <li>Figma &amp; Adobe Creative Suite</li>
+          <li>DaVinci Resolve</li>
+          <li>Claude Code, Codex, Nimbalyst &amp; VS Code</li>
+        </ul>
+      </div>
+    </div>
 
     <p class="services-label">Approach</p>
     <p class="body-text">
-      There is no single fixed pipeline in generative production — the right workflow depends on
-      the brief, the format and what needs to hold up at full resolution.
-    </p>
-    <p class="body-text">
-      I start with creative direction, storyboarding and system design, building custom AI agents,
-      tools and my own node-based workflows alongside ComfyUI and Figma. Depending on the project, I
-      combine 3D blocking in Blender, animatics and generative image and video models (Runway,
-      Midjourney, Gemini, Nano Banana) for spatial control, consistency and relighting — then move
-      into Figma, the full Adobe Creative Suite and DaVinci Resolve for compositing, retouching,
-      editing and grading. Alongside this, I use Claude Code, Codex and Visual Studio to build
-      custom production tools and web experiences from scratch.
+      There is no single fixed pipeline. The workflow follows the brief, the format and what needs
+      to hold up at full resolution. I plan with storyboards, 3D blocking and animatics, generate in
+      my own node-based workflows, then finish by hand with compositing, retouching, editing and
+      grading.
     </p>
 
     <p class="body-text">Below is a selection of client work and AI experiments across jewellery, fashion, film and live experiences.</p>
