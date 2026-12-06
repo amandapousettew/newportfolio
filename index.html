@@ -283,6 +283,12 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}a:focus-visible,button:focus
   @media (max-width:700px){ .global-footer .socials{ gap:18px; } }
   .closing .cta-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; }
   .closing .cta-row .cta{ margin-top:0; }
+  .work-jump{ display:inline-flex; gap:10px; align-items:center; margin-top:6px; padding:14px 22px; border:1px solid #fff; color:#fff; font-size:12px; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; transition:background .2s,color .2s; }
+  .work-jump span{ transition:transform .2s; }
+  .work-jump:hover,.work-jump:focus-visible{ background:#fff; color:#0b0b0b; }
+  .work-jump:hover span,.work-jump:focus-visible span{ transform:translateY(3px); }
+  .closing .cta span{ transition:transform .2s; }
+  .closing .cta:hover span,.closing .cta:focus-visible span{ transform:translateX(3px); }
 </style>
 </head>
 <body>
@@ -378,7 +384,7 @@ html{scroll-behavior:smooth;scroll-padding-top:24px}a:focus-visible,button:focus
     </p>
 
     <p class="body-text">Below is a selection of client work and AI experiments across jewellery, fashion, film and live experiences.</p>
-    <a class="work-jump" href="#selected-work">Explore selected work</a>
+    <a class="work-jump" href="#selected-work">Explore selected work <span aria-hidden="true">↓</span></a>
 
     <div class="contact-block">
       <div class="contact-row">
