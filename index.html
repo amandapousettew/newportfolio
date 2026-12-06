@@ -163,10 +163,12 @@
   }
   .services-cols{
     display:grid;
-    grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);
-    gap:24px;
-    max-width:54ch;
+    grid-template-columns:auto auto;
+    justify-content:start;
+    gap:112px;
   }
+  @media (min-width:701px){ .services-cols li{ white-space:nowrap; } }
+  @media (max-width:700px){ .services-cols{ gap:32px; } }
   .services-list{
     list-style:none;
     margin-bottom:60px;
